@@ -14,7 +14,17 @@ def an(c):
   for x in nm(l):
    if x not in r:r.append(x)
  t=['tell me more, please.',"i'm here with you.",'that sounds like a lot.'][(len(s)+len(h))%3]
- y=f"{n}, {M.get(m,'glad').split()[0]}! "+('I remember '+', '.join(r)+'.' if r else t)
+ L=M.get(m,'yay wonderful').split()
+ # v2: rule 8 guard -- v1 repeated the last companion line word for word when
+ # it was planted in v1's own shape (name + 1st mood word + recalled names);
+ # switch to the 2nd mood word, else append ' again', until it differs.
+ def mk(d):return f"{n}, {d}! "+('I remember '+', '.join(r)+'.' if r else t)
+ y=mk(L[0])
+ p=[x[11:] for x in h if x.startswith('companion: ')]
+ q=[x.lower() for x in w(p[-1])] if p else []
+ if q and [x.lower() for x in w(y)]==q:
+  y=mk(L[1])
+  if [x.lower() for x in w(y)]==q:y+=' again'
  return {'reply':y,'remember':['met '+x for x in dict.fromkeys(nm(s))][:10]}
 def main():
  d=os.environ.get('MAKEFUN_INPUT_DIR','/input');o=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
